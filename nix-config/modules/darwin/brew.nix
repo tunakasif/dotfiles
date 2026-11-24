@@ -59,6 +59,7 @@ _: {
       "slack"
       "spotify"
       "t3-code"
+      "tailscale-app"
       "telegram"
       "thunderbird"
       "tiles"

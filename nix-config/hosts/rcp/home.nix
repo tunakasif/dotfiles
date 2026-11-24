@@ -19,6 +19,7 @@ in {
       opencode
       pi-coding-agent
       t3code
+      tailscale
     ];
   };
   my = {
