@@ -55,6 +55,7 @@ _: {
       "protonvpn"
       "qbittorrent"
       "raycast"
+      "search-browser"
       "skim"
       "slack"
       "spotify"
