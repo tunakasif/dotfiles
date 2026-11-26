@@ -2,7 +2,16 @@
   lib,
   user,
   ...
-}: {
+}: let
+  webPorts = [
+    6767 # Bazarr
+    7878 # Radarr
+    8080 # qBittorrent
+    8096 # Jellyfin
+    8989 # Sonarr
+    9696 # Prowlarr
+  ];
+in {
   services = {
     jellyfin = {
       enable = true;
@@ -71,9 +80,11 @@
     qbittorrent.serviceConfig.UMask = "0007";
   };
 
-  # Keep web UIs and Jellyfin discovery on the LAN, not globally open.
-  networking.firewall.extraCommands = ''
-    iptables -A nixos-fw -s 192.168.1.0/24 -p tcp -m multiport --dports 8096,7878,8989,9696,8080,6767 -j nixos-fw-accept
-    iptables -A nixos-fw -s 192.168.1.0/24 -p udp --dport 7359 -j nixos-fw-accept
-  '';
+  networking.firewall = {
+    interfaces.wt0.allowedTCPPorts = webPorts;
+    extraCommands = ''
+      iptables -A nixos-fw -s 192.168.1.0/24 -p tcp -m multiport --dports ${lib.concatMapStringsSep "," toString webPorts} -j nixos-fw-accept
+      iptables -A nixos-fw -s 192.168.1.0/24 -p udp --dport 7359 -j nixos-fw-accept
+    '';
+  };
 }
