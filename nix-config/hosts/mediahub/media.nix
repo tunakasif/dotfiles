@@ -9,6 +9,7 @@
     8080 # qBittorrent
     8096 # Jellyfin
     8989 # Sonarr
+    9191 # Dispatcharr
     9696 # Prowlarr
   ];
 in {
