@@ -43,6 +43,7 @@ _: {
       "insync"
       "kitty"
       "latexit"
+      "linear"
       "logi-options+"
       "microsoft-teams"
       "monitorcontrol"
