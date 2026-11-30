@@ -211,6 +211,10 @@ in {
                 "Bash(git branch *)"
                 "Bash(git show *)"
 
+                # Git local commits
+                "Bash(git add *)"
+                "Bash(git commit *)"
+
                 # Python project workflows
                 "Bash(uv sync *)"
                 "Bash(uv run *)"
@@ -221,11 +225,11 @@ in {
               ];
 
               ask = [
-                # Mutating VCS operations should stay visible.
-                "Bash(git add *)"
-                "Bash(git commit *)"
+                # Auto mode pushes to the session repo by default; keep every push visible.
+                # `git reset` is left to the auto-mode classifier, which blocks `--hard`
+                # on pre-existing work but allows it in Claude-created worktrees.
                 "Bash(git push *)"
-                "Bash(git reset *)"
+                "Bash(git -* push*)" # git -C <dir> push, git -c k=v push
                 "Bash(git clean *)"
 
                 # Package installs / external execution.
