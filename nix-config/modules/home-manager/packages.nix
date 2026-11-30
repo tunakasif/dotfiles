@@ -14,6 +14,7 @@
       bibtex-tidy
       clang-tools
       cmatrix
+      codegraph
       cookiecutter
       croc
       d2
