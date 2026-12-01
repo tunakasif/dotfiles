@@ -61,7 +61,19 @@ in {
         askClaude.enabled = false;
         startupNoticeShown = "2026-09-25";
       };
+      # Pi reads the standard MCP format directly from its agent directory.
+      home.file."${config.programs.pi-coding-agent.configDir}/mcp.json" = lib.mkIf cfg.pi.enable {
+        source = config.xdg.configFile."mcp/mcp.json".source;
+      };
       programs = {
+        mcp = {
+          enable = cfg.claude.enable || cfg.pi.enable || cfg.opencode.enable;
+          servers.codegraph = {
+            command = lib.getExe pkgs.codegraph;
+            args = ["serve" "--mcp"];
+          };
+        };
+
         pi-coding-agent = {
           inherit (cfg.pi) enable;
           extraPackages = [pkgs.nodejs];
@@ -159,6 +171,7 @@ in {
 
         claude-code = {
           inherit (cfg.claude) enable;
+          enableMcpIntegration = true;
           settings = {
             extraKnownMarketplaces.egm = {
               source = {
@@ -262,6 +275,7 @@ in {
         };
         opencode = {
           inherit (cfg.opencode) enable;
+          enableMcpIntegration = true;
           settings = {
             providers."epfl-rcp-aiaas" = {
               name = "RCP AI Inference as a Service";
