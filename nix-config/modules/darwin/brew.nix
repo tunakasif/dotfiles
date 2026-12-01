@@ -32,7 +32,6 @@ _: {
       "calibre"
       "chatgpt"
       "claude"
-      "cursor"
       "discord"
       "element"
       "firefox"
