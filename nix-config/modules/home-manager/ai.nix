@@ -53,6 +53,7 @@ in {
   config = lib.mkMerge [
     (lib.mkIf cfg.enable {
       xdg.configFile."ponytail/config.json".text = builtins.toJSON {defaultMode = "off";};
+      home.file.".claude/.ponytail-band" = lib.mkIf cfg.claude.enable {text = "off";};
       home.file."${config.programs.pi-coding-agent.configDir}/claude-bridge.json".text = builtins.toJSON {
         provider = {
           plan = "max";
