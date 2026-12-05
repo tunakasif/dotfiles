@@ -160,7 +160,7 @@ in {
               # Keep the full repo: EGM skills read sibling agents/ and resources/.
               "git:github.com/google/elephant-goldfish-model"
             ];
-            theme = "catppuccin-mocha";
+            theme = "catppuccin-latte/catppuccin-mocha";
             enableInstallTelemetry = false;
           };
         };
