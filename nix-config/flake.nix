@@ -17,6 +17,10 @@
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     claude-code-nix.url = "github:sadjow/claude-code-nix";
+    codex-cli-nix = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     pi.url = "github:earendil-works/pi/stable";
   };
   outputs = inputs @ {
@@ -42,9 +46,12 @@
     specialArgs = {
       inherit user inputs;
     };
-    piOverlay = final: _: {
-      pi-coding-agent = inputs.pi.packages.${final.stdenv.hostPlatform.system}.default;
-    };
+    agentOverlays = [
+      inputs.codex-cli-nix.overlays.default
+      (final: _: {
+        pi-coding-agent = inputs.pi.packages.${final.stdenv.hostPlatform.system}.default;
+      })
+    ];
     nixpkgsConfig = {
       allowUnfree = true;
     };
@@ -55,7 +62,7 @@
         {
           nixpkgs = {
             config = nixpkgsConfig;
-            overlays = [claude-code-nix.overlays.default piOverlay];
+            overlays = [claude-code-nix.overlays.default] ++ agentOverlays;
           };
         }
         ./hosts/lts4mac54
@@ -87,7 +94,7 @@
     nixosConfigurations.${user.mediaServerName} = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        {nixpkgs.overlays = [piOverlay];}
+        {nixpkgs.overlays = agentOverlays;}
         ./hosts/mediahub
         home-manager.nixosModules.home-manager
         {
@@ -107,7 +114,7 @@
       pkgs = import nixpkgs {
         system = "x86_64-linux";
         config = nixpkgsConfig;
-        overlays = [piOverlay];
+        overlays = agentOverlays;
       };
       modules = [
         ./hosts/dellxps/home.nix
@@ -121,7 +128,7 @@
       pkgs = import nixpkgs {
         system = "x86_64-linux";
         config = nixpkgsConfig;
-        overlays = [piOverlay];
+        overlays = agentOverlays;
       };
       modules = [
         ./hosts/rcp/home.nix
