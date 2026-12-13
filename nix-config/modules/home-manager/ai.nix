@@ -136,10 +136,10 @@ in {
           };
           settings = {
             defaultProvider = "openai";
-            defaultModel = "gpt-6.2-astra";
+            defaultModel = "gpt-6.3-astra";
             defaultThinkingLevel = "xhigh";
             enabledModels = [
-              "openai/gpt-6.2-astra"
+              "openai/gpt-6.3-astra"
               "openai/gpt-6.2-sol"
               "claude-bridge/claude-fable-5-2"
               "claude-bridge/claude-opus-5-5"
