@@ -12,9 +12,11 @@ _: {
     };
 
     taps = [
+      "aloth/tap"
       "netbirdio/tap"
     ];
     brews = [
+      "aloth/tap/olcli"
       "asitop"
       "bitwarden-cli"
       "gnupg"
