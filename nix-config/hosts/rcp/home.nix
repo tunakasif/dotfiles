@@ -16,6 +16,7 @@ in {
       claude-code
       codex
       doppler
+      herdr-core
       opencode
       pi-coding-agent
       t3code
