@@ -40,6 +40,7 @@ in {
 
         alias cdsh="cd $SCRATCH_HOME"
         alias t3-serve="t3 serve --host 127.0.0.1 --port 3773 --base-dir $T3_HOME"
+        alias herdr-serve='XDG_STATE_HOME="$HAAS_HOME/.local/state/rcp-dev" HC_SOCKET="$HOME/.cache/rcp-dev/core.sock" hc server start'
       '';
     };
     git.settings = {
