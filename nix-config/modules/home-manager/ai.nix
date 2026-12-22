@@ -142,7 +142,7 @@ in {
               "openai/gpt-6.3-astra"
               "openai/gpt-6.2-sol"
               "claude-bridge/claude-fable-5-2"
-              "claude-bridge/claude-opus-5-5"
+              "claude-bridge/claude-opus-5-6"
               "epfl-aiaas/*"
             ];
             packages = [
@@ -157,6 +157,7 @@ in {
               "npm:@juicesharp/rpiv-todo"
               "npm:@juicesharp/rpiv-ask-user-question"
               "npm:@dietrichgebert/ponytail"
+              "npm:@plannotator/pi-extension"
               "npm:@sherif-fanous/pi-catppuccin"
               # Keep the full repo: EGM skills read sibling agents/ and resources/.
               "git:github.com/google/elephant-goldfish-model"
