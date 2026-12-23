@@ -57,6 +57,7 @@ _: {
       "protonvpn"
       "qbittorrent"
       "raycast"
+      "rex-app"
       "search-browser"
       "skim"
       "slack"
