@@ -1,8 +1,15 @@
 {
+  inputs,
   pkgs,
   user,
   ...
 }: let
+  rexPackage = inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex;
+  rexRcp = pkgs.writeShellApplication {
+    name = "rex-rcp";
+    runtimeInputs = [rexPackage pkgs.coreutils pkgs.util-linux];
+    text = builtins.readFile ./rex-rcp.sh;
+  };
   organization = "lts4-dislearn";
   haasHome = "haas-home";
 in {
@@ -19,6 +26,8 @@ in {
       herdr-core
       opencode
       pi-coding-agent
+      rexPackage
+      rexRcp
       t3code
       tailscale
     ];
