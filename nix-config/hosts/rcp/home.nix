@@ -6,9 +6,9 @@
 }: let
   rexPackage = inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex;
   rexRcp = pkgs.writeShellApplication {
-    name = "rex-rcp";
+    name = "rcp-tailnet";
     runtimeInputs = [rexPackage pkgs.coreutils pkgs.util-linux];
-    text = builtins.readFile ./rex-rcp.sh;
+    text = builtins.readFile ./rcp-tailnet.sh;
   };
   organization = "lts4-dislearn";
   haasHome = "haas-home";
