@@ -16,7 +16,7 @@ in {
   home = {
     inherit (user) username;
     homeDirectory = "/Users/${user.username}";
-    packages = with pkgs; [hello];
+    packages = with pkgs; [kubectl];
 
     file.${claudeSettingsPath}.force = lib.mkForce true;
     activation.claudeSettingsDetach = lib.hm.dag.entryAfter ["linkGeneration"] ''
