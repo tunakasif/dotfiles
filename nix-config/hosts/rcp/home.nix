@@ -45,10 +45,10 @@ in {
         export HAAS_HOME=/mnt/${haasHome}
         export SCRATCH_HOME=/mnt/${organization}/scratch/home/${user.gasparUsername}
         export _ZO_DATA_DIR=/mnt/${organization}/scratch/home/${user.gasparUsername}/.local/share/zoxide/
-        export T3_HOME=$HAAS_HOME/.t3-rcp
+        export T3CODE_HOME=$HAAS_HOME/.t3-rcp
 
         alias cdsh="cd $SCRATCH_HOME"
-        alias t3-serve="t3 serve --host 127.0.0.1 --port 3773 --base-dir $T3_HOME"
+        alias t3-serve="t3 serve --host 127.0.0.1 --port 3773 --base-dir $T3CODE_HOME"
         alias herdr-serve='XDG_STATE_HOME="$HAAS_HOME/.local/state/rcp-dev" HC_SOCKET="$HOME/.cache/rcp-dev/core.sock" hc server start'
       '';
     };
