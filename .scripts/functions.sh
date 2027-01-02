@@ -329,6 +329,7 @@ function rcp-auth-pod() {
         ln -s $HAAS_HOME/.claude.json $HOME/
         ln -s $HAAS_HOME/.config/ponytail $HOME/.config
         ln -s $HAAS_HOME/.vscode-server $HOME/
+        ln -s $HAAS_HOME/.t3-rcp $HOME/.t3
     '
 }
 
