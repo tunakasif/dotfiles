@@ -394,8 +394,10 @@ function rcp-notify() (
 
     [[ ! -t 2 ]] || printf '\r\033[K' >&2
     printf '%s\n' "$selected_pod"
-    terminal-notifier -message "$selected_pod is ready!" -title RCP -sound default \
-        -contentImage "$HOME/Pictures/epfl/epfl.png" >/dev/null
+    if command -v terminal-notifier >/dev/null 2>&1; then
+        terminal-notifier -message "$selected_pod is ready!" -title RCP -sound default \
+            -contentImage "$HOME/Pictures/epfl/epfl.png" >/dev/null
+    fi
 )
 
 rcp-code() { # kcode <pod> [path] [namespace] [container]
